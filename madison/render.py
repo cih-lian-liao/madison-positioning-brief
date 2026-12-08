@@ -16,18 +16,19 @@ from .pipeline import fmt_day
 SOURCE_LABEL = {"news": "Press", "official_blog": "Company blog", "developer_forum": "Hacker News"}
 
 CSS = """
-.mpb{--mpb-ink:#15171b;--mpb-ink2:#474d57;--mpb-muted:#6f7682;--mpb-line:#e1e4e9;--mpb-panel:#f4f6f9;
---mpb-card:#ffffff;--mpb-accent:#2457c5;--mpb-accent-ink:#1c4396;--mpb-accent-soft:#e8eefb;--mpb-good:#0b7a3e;
---mpb-good-soft:#e3f4ea;--mpb-warn:#8a5300;--mpb-warn-soft:#fff3db;--mpb-bad:#b42318;--mpb-bad-soft:#fdeceb;
+.mpb{--mpb-ink:#2e3b34;--mpb-ink2:#4a524c;--mpb-muted:#6b6762;--mpb-line:#dce3da;--mpb-panel:#edf1ec;
+--mpb-card:#ffffff;--mpb-accent:#4f6b5a;--mpb-accent-ink:#3f5849;--mpb-accent-soft:#e4ebe3;--mpb-good:#3f5849;
+--mpb-good-soft:#e4ebe3;--mpb-warn:#9c4f5a;--mpb-warn-soft:#f8e9e6;--mpb-bad:#a3302a;--mpb-bad-soft:#fbe9e7;
+font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
 color:var(--mpb-ink);font-size:15px;line-height:1.55;text-align:left}
-.dark .mpb{--mpb-ink:#eceef2;--mpb-ink2:#c0c5ce;--mpb-muted:#959ca8;--mpb-line:#343941;--mpb-panel:#1c2027;
---mpb-card:#15181e;--mpb-accent:#7ea6ff;--mpb-accent-ink:#a8c3ff;--mpb-accent-soft:#1d2a47;--mpb-good:#5fd49b;
---mpb-good-soft:#11301f;--mpb-warn:#f3b65c;--mpb-warn-soft:#382811;--mpb-bad:#ff8d84;--mpb-bad-soft:#3c1513}
+.dark .mpb{--mpb-ink:#eef1ec;--mpb-ink2:#c9d1c8;--mpb-muted:#a3aaa2;--mpb-line:#3e4d45;--mpb-panel:#26312b;
+--mpb-card:#1f2924;--mpb-accent:#a9c2b0;--mpb-accent-ink:#c6d8ca;--mpb-accent-soft:#2f3d35;--mpb-good:#a9c2b0;
+--mpb-good-soft:#2f3d35;--mpb-warn:#ebc3bc;--mpb-warn-soft:#3d2a2c;--mpb-bad:#ff9d93;--mpb-bad-soft:#3c1d1a}
 .mpb *{box-sizing:border-box}
 .mpb p{margin:0 0 8px}
 .mpb a{color:var(--mpb-accent-ink)}
-.mpb .mpb-label{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--mpb-muted);margin:0 0 6px}
-.mpb h2.mpb-h{font-size:17px;line-height:1.3;margin:28px 0 10px;padding:0 0 6px;border-bottom:1px solid var(--mpb-line);color:var(--mpb-ink);font-weight:700}
+.mpb .mpb-label{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--mpb-accent);margin:0 0 6px}
+.mpb h2.mpb-h{font-family:'Lora',Georgia,serif;font-size:20px;line-height:1.3;margin:28px 0 10px;padding:0 0 6px;border-bottom:1px solid var(--mpb-line);color:var(--mpb-ink);font-weight:500}
 .mpb h3.mpb-h3{font-size:15.5px;line-height:1.35;margin:0 0 4px;color:var(--mpb-ink);font-weight:700}
 .mpb .mpb-muted{color:var(--mpb-muted)}
 .mpb .mpb-small{font-size:13px}
@@ -53,7 +54,7 @@ color:var(--mpb-ink);font-size:15px;line-height:1.55;text-align:left}
 .mpb-comp{border:1px solid var(--mpb-line);border-radius:10px;padding:12px 14px;margin:0 0 10px;background:var(--mpb-card)}
 .mpb-comp-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:center;margin-bottom:6px}
 .mpb-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.mpb-ref{display:inline-block;font:12px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--mpb-accent-soft);color:var(--mpb-accent-ink)!important;border-radius:5px;padding:0 7px;margin:5px 5px 0 0;text-decoration:none!important;white-space:nowrap}
+.mpb-ref{display:inline-block;font:12px/1.75 'DM Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--mpb-accent-soft);color:var(--mpb-accent-ink)!important;border-radius:5px;padding:0 7px;margin:5px 5px 0 0;text-decoration:none!important;white-space:nowrap}
 .mpb-ref:hover{outline:1px solid var(--mpb-accent)}
 .mpb-ref.bad{background:var(--mpb-bad-soft);color:var(--mpb-bad)!important;text-decoration:line-through!important}
 .mpb-ref.s-strong{background:var(--mpb-good-soft);color:var(--mpb-good)!important}

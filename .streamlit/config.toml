@@ -10,5 +10,15 @@ maxUploadSize = 2
 gatherUsageStats = false
 
 [theme]
+# A11 identity (Dec 2026): Forest Ink on Sill White, Moss links, Lora / DM Sans / DM Mono
 base = "light"
-primaryColor = "#2457c5"
+primaryColor = "#2E3B34"
+backgroundColor = "#F7F5F1"
+secondaryBackgroundColor = "#EDF1EC"
+textColor = "#2E3B34"
+linkColor = "#4F6B5A"
+borderColor = "#DCE3DA"
+font = "DM Sans:https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+headingFont = "Lora:https://fonts.googleapis.com/css2?family=Lora:wght@500;600&display=swap"
+codeFont = "DM Mono:https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap"
+baseRadius = "10px"

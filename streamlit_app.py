@@ -19,7 +19,7 @@ from madison.errors import FriendlyError
 from madison.limits import reserver, visitor_id
 from madison.pipeline import Settings, fmt_day, run
 
-st.set_page_config(page_title="Briefproof", page_icon="🧭", layout="wide",
+st.set_page_config(page_title="Briefproof", page_icon="static/icon.png", layout="wide",
                    initial_sidebar_state="expanded")
 
 # On Streamlit Community Cloud the key is a secret; the pipeline reads it from the environment.
@@ -40,7 +40,8 @@ SOURCE_LABELS = {
 TOPICS = ["all"] + [k for k in THEMES if k != "other"]
 
 HEADER = f"""<div class="mpb mpb-header">
-<div class="mpb-label">Briefproof · Proof, not opinion</div>
+<div class="mpb-brand"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTQwIDEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNDIgMTQgSDIyIFYxMDYgSDQyIE05OCAxNCBIMTE4IFYxMDYgSDk4IiBmaWxsPSJub25lIiBzdHJva2U9IiMyRTNCMzQiIHN0cm9rZS13aWR0aD0iMTAiLz48ZyB0cmFuc2Zvcm09InJvdGF0ZSg0NSA1OCA1MCkiPjxyZWN0IHg9IjgzIiB5PSI0NSIgd2lkdGg9IjgiIGhlaWdodD0iMTAiIGZpbGw9IiMyRTNCMzQiLz48cmVjdCB4PSI4OSIgeT0iNDMiIHdpZHRoPSI2IiBoZWlnaHQ9IjE0IiByeD0iMS41IiBmaWxsPSIjMkUzQjM0Ii8+PHJlY3QgeD0iOTUuNSIgeT0iNDUuNSIgd2lkdGg9IjI1IiBoZWlnaHQ9IjkiIHJ4PSI0LjUiIGZpbGw9IiNEOUM2QTUiIHN0cm9rZT0iIzJFM0IzNCIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9nPjxjaXJjbGUgY3g9IjU4IiBjeT0iNTAiIHI9IjI0IiBmaWxsPSIjRENFM0RBIi8+PHBhdGggZD0iTTQyLjUgNDQgQTE3IDE3IDAgMCAxIDUyIDM0LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y3RjVGMSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjUyIiByPSIxMCIgZmlsbD0iIzJFM0IzNCIvPjxjaXJjbGUgY3g9IjU2LjMiIGN5PSI0OC4zIiByPSIzLjMiIGZpbGw9IiNGN0Y1RjEiLz48Y2lyY2xlIGN4PSI1OCIgY3k9IjUwIiByPSIyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMkUzQjM0IiBzdHJva2Utd2lkdGg9IjciLz48L3N2Zz4=" width="44" height="38" alt=""><span class="mpb-wordmark">Briefproof</span></div>
+<div class="mpb-label">Proof, not opinion</div>
 <h1 class="mpb-hero">Turn competitor news into a fully sourced brief</h1>
 <p class="mpb-lede">Built for product marketers at data platform companies, so you can answer
 <b>“How do we win?”</b> with proof, not opinion. Every claim links to its public source, and a brief is
@@ -57,11 +58,13 @@ before you rely on a claim.</div>"""
 APP_CSS = """
 .block-container{padding-top:4.4rem;max-width:1180px}
 .mpb-header{padding:0 2px 6px}
-.mpb-header h1.mpb-hero{font-size:30px;line-height:1.2;margin:2px 0 8px;font-weight:800;color:var(--mpb-ink);padding:0}
+.mpb-brand{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.mpb-wordmark{font-family:'Lora',Georgia,serif;font-size:26px;font-weight:500;color:var(--mpb-ink);line-height:1}
+.mpb-header h1.mpb-hero{font-family:'Lora',Georgia,serif;font-size:34px;line-height:1.2;margin:2px 0 8px;font-weight:500;color:var(--mpb-ink);padding:0}
 .mpb-header .mpb-lede{font-size:16px;max-width:860px;color:var(--mpb-ink2);margin-bottom:6px}
 .mpb-footer{font-size:12.5px;color:var(--mpb-muted);padding:18px 2px 0}
-.mpb-side-label{font-weight:700;font-size:15px;color:#15171b;margin:14px 0 2px}
-.mpb-side-hint{font-size:12.5px;color:#5f6672;margin:0 0 6px;line-height:1.4}
+.mpb-side-label{font-weight:600;font-size:15px;color:#2e3b34;margin:14px 0 2px}
+.mpb-side-hint{font-size:12.5px;color:#6b6762;margin:0 0 6px;line-height:1.4}
 """
 
 
