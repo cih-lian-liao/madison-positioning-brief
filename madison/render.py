@@ -36,6 +36,7 @@ color:var(--mpb-ink);font-size:15px;line-height:1.55;text-align:left}
 .mpb-banner.ok{background:var(--mpb-good-soft);color:var(--mpb-good)}
 .mpb-banner.bad{background:var(--mpb-bad-soft);color:var(--mpb-bad)}
 .mpb-banner .mpb-icon{font-size:22px;line-height:1;font-weight:700;margin-top:1px}
+.mpb-proof{display:inline-block;vertical-align:-3px}
 .mpb-banner .mpb-title{font-weight:700;font-size:16px;line-height:1.35}
 .mpb-banner .mpb-meta{color:var(--mpb-ink2);font-size:13px;margin-top:3px}
 .mpb-flag{background:var(--mpb-warn-soft);color:var(--mpb-warn);border-radius:8px;padding:10px 14px;margin:0 0 12px;font-size:14px}
@@ -180,10 +181,18 @@ class _Ctx:
         return "".join(self.chip(str(x).strip()) for x in (refs or []))
 
 
+# Brand "proof" mark (citation brackets around a lens with an eye, from the logo); replaces generic check marks.
+PROOF_URI = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTYuNSAzLjVIMy41VjIwLjVINi41TTE3LjUgMy41SDIwLjVWMjAuNUgxNy41IiBzdHJva2U9IiMzRjU4NDkiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjQuMiIgc3Ryb2tlPSIjM0Y1ODQ5IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMTQuMiAxNC4yTDE2LjggMTYuOCIgc3Ryb2tlPSIjM0Y1ODQ5IiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTEiIGN5PSIxMSIgcj0iMS41IiBmaWxsPSIjM0Y1ODQ5Ii8+PC9zdmc+"
+
+
+def proof_mark(size=16):
+    return f'<img class="mpb-proof" src="{PROOF_URI}" width="{size}" height="{size}" alt="">'
+
+
 def tick(ok):
     if ok is False:
         return '<span class="mpb-no" title="Failed the citation check">✗</span>'
-    return '<span class="mpb-ok" title="Citations checked">✓</span>'
+    return f'<span class="mpb-ok" title="Citations checked">{proof_mark(18)}</span>'
 
 
 def meter(t):
@@ -197,7 +206,7 @@ def _status_line(result):
     n, v = qa["claims_total"], qa["claims_verified"]
     if result["status"] == "verified":
         after = " after one rewrite" if qa.get("attempt", 1) > 1 else ""
-        return "ok", "✓", f"Verified: all {n} claims cite real sources about the right company{after}"
+        return "ok", proof_mark(24), f"Verified: all {n} claims cite real sources about the right company{after}"
     return "bad", "!", (f"Not verified: {v} of {n} claims passed the citation check. Claims marked ✗ need a person "
                         "to check them before this brief is shared.")
 
@@ -508,7 +517,7 @@ def empty_view():
 
 def upload_check_view(added, skipped):
     """Shown under the upload box as soon as a file is added, before anything is built (v2)."""
-    ready = f"<b>✓ {len(added)} row{'s' if len(added) != 1 else ''} ready to use.</b>"
+    ready = f"<b>{proof_mark(14)} {len(added)} row{'s' if len(added) != 1 else ''} ready to use.</b>"
     if not skipped:
         return f'<div class="mpb"><div class="mpb-upload ok">{ready}</div></div>'
     items = "".join(f"<li>Row {line}: {e(why)}</li>" for line, why in skipped[:5])
